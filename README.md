@@ -14,9 +14,9 @@ project.html: all my projects
 
 
 Built with
-HTML
-CSS
-Hosted on GitHub Pages
+- HTML
+- CSS
+- Hosted on GitHub Pages
 
 Contact
 Email: ryelanwork@gmail.com
