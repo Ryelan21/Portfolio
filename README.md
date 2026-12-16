@@ -24,5 +24,6 @@ Email: ryelanwork@gmail.com
 LinkedIn: www.linkedin.com/in/ryelan-carl-alcala-470305401
 
 Ryelan Carl M. Alcala | Portfolio
+
 Welcome! This is the source code for my personal portfolio website.
 
