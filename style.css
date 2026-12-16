@@ -1,0 +1,605 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: #8b8b8b;
+    background: url('images/background.jpg') no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* stack navbar and card vertically */
+}
+
+h1, h2, h3 {
+    color: #646464;
+    font-weight: 300;
+    margin-top: 2.5rem;    /* space above each heading (except first) */
+    margin-bottom: 0.5rem; /* space between heading and hr */
+}
+
+.navbar a, .btn {
+    font-weight: 500;        /* medium weight for navigation and buttons */
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #8b8b8b;
+    margin: 0.1rem 0 0.1rem 0;
+}
+
+.space{
+    margin-top: 2rem;
+}
+.highlight-word {
+    color: #6d6c6c;
+    font-weight: bold;
+}
+/* Navbar */
+.navbar {
+    background: rgba(0, 0, 0, 0.95);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #696969;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.navbar .name {
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.name .top-name {
+    text-align: center;  
+}
+
+.name .bottom-name {
+    text-align: center;
+    margin-bottom: 0;
+}
+.navbar .highlight {
+    color: #00a6ff;
+    font-size: 1rem;   /* make it slightly larger */
+    font-weight: bold;
+}
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00a6ff;
+    border-bottom: 2px solid #00a6ff;
+}
+
+.image-container {
+    display: flex;
+    flex-wrap: wrap;          /* allows stacking on small screens */
+    justify-content: center;
+    align-items: stretch;     /* makes both boxes equal height */
+    gap: 0;                /* space between the boxes */
+    width: 100%;              /* full width of parent */
+    max-width: 100%;        /* optional: limits on very large screens */
+    margin: 69px auto 0;  /* clears fixed navbar */
+    padding: 0;          /* adds some breathing room on sides */
+    box-sizing: border-box;
+    height: 700px;   /* fixed height – content may overflow */
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border: none;
+    margin: 0;
+    padding: 0;
+    display: block;
+    
+}
+
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 0;
+    margin: 0; /* clear fixed navbar */
+    border-radius: 0;        /* or remove the line entirely */     
+    width: 100%;
+    max-width: 100%;
+}
+
+.gallery-grid a {
+    display: block;
+    line-height: 0; /* removes extra space below images */
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill; /* ensures images fill their grid cells */
+    aspect-ratio: 1/1; /* maintains square aspect ratio */
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.02); /* slight zoom on hover */
+    opacity: 0.4; /* slight fade on hover */
+}
+
+
+/* Card */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    max-width: 40%;
+    width: 100%;
+    margin: 10px auto 0; /* top margin to clear fixed navbar */
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 20px 35px rgb(255, 253, 253);
+    text-align: center;
+}
+
+.redbtn {
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    transition: 0.3s;
+    color: #7e0a0a;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 300;
+    margin-top: 0;
+}
+.redbtn:hover {
+    color: rgb(255, 0, 0);
+}
+
+.profile-image {
+    width: 200px;           /* or any desired size */
+    height: 200px;          /* same as width to keep it circular */
+    object-fit: cover;      /* ensures the image fills the circle without distortion */
+    border-radius: 50%;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    text-align: center;   /* keeps button text centered */
+    margin-top: 6rem;
+}
+.tagline {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 1rem;
+
+}
+
+.description {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    color: #333;
+    text-align: left;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.links a {
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    transition: 0.3s;
+}
+
+.links .btn {
+    background: #0077b6;
+    color: white;
+}
+
+.links .btn:hover {
+    background: #005f8a;
+}
+
+.links a:not(.btn) {
+    color: #0077b6;
+    border: 1px solid #0077b6;
+}
+
+.links a:not(.btn):hover {
+    background: #0077b6;
+    color: white;
+}
+
+
+
+@media (max-width: 600px) {
+    /* existing navbar, card, h1 rules... */
+    
+    body {
+        font-size: 14px;   /* base font smaller on mobile */
+    }
+    
+    .tagline {
+        font-size: 1rem;
+    }
+    
+    .description {
+        font-size: 0.7rem;
+    }
+    
+    .redbtn {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.8rem;
+        text-align: center;
+    }
+    
+    .links a {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .profile-image {
+        width: 150px;
+        height: 150px;
+        margin-top: 2rem;
+    }
+    
+    .card {
+        max-width: 90%;
+        margin: 20px auto 0;
+        padding: 1rem;
+    }
+    .space {
+        margin-top: 1rem;
+    }
+}
+@media (max-width: 800px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);  /* 3 columns on tablets */
+    }
+}
+@media (max-width: 500px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);  /* 2 columns on phones */
+    }
+}
+
+/* --------------Resume----------------*/
+/* Container – full width, side‑by‑side layout */
+.resume-container {
+    display: flex;
+    flex-wrap: wrap;          /* allows stacking on small screens */
+    justify-content: center;
+    align-items: stretch;     /* makes both boxes equal height */
+    gap: 2rem;                /* space between the boxes */
+    width: 90%;              /* full width of parent */
+    max-width: 70%;        /* optional: limits on very large screens */
+    margin: 120px auto 2rem;  /* clears fixed navbar */
+    padding: 0 2rem;          /* adds some breathing room on sides */
+    box-sizing: border-box;
+}
+
+/* Left box – image container */
+.resume-image {
+    flex: 1;                  /* takes 1 share of available space */
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 1rem;
+    box-shadow: 0 20px 35px rgb(255, 255, 255);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.resume-image img {
+    width: 200px;           /* or any desired size */
+    height: 200px;          /* same as width to keep it circular */
+    object-fit: cover;      /* ensures the image fills the circle without distortion */
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin: 2rem;
+}
+
+.resume-name {
+    text-decoration: none;
+    white-space: nowrap;
+    color: #646464;
+    font-weight: 300;
+    font-size: 1.5rem;  
+    margin: 1rem;  
+}
+
+.resume-email {
+    text-decoration: none;
+    color: #252525;
+    font-weight: 500;
+    font-size: 1rem;    
+}
+/* Right box – resume card */
+.resume-card {
+    flex: 3;                  /* takes 2 shares of available space (twice as wide as image) */
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 20px 35px rgb(255, 255, 255);
+    text-align: left;         /* text left‑aligned for resume */
+}
+.resume-card p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+/* Optional: if you want equal width, set both to flex: 1 */
+/* .resume-image, .resume-card { flex: 1; } */
+
+/* Responsive: stack on small screens */
+@media (max-width: 768px) {
+    .resume-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 80px 0 2rem;  /* no left/right margin */
+        padding: 0;           /* remove any side padding */
+    }
+    .resume-image, .resume-card {
+        width: 100%;
+        border-radius: 0;     /* optional: remove rounding on edges for full width */
+    }
+    body {
+        padding: 0;
+    }
+}
+@media (max-width: 600px) {
+    .resume-name {
+        font-size: 1.2rem;
+        white-space: normal;   /* allow wrapping on phones */
+        text-align: center;
+        margin: 0.5rem;
+    }
+    .resume-email {
+        font-size: 0.85rem;
+    }
+    .resume-card p, .resume-card li {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* === ProjectPage === */
+.project-text{
+    text-align: center;
+    margin: 140px auto 0;
+}
+
+.small-textPrj{
+    margin-top: 1rem;
+    font-weight: 200;
+}
+
+.filter-buttons{
+    text-align: center;
+    margin: 36px auto 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3 rem;
+}
+
+.filter-btn{
+    background: transparent;
+    border:transparent;
+    color: #e6edf38f;
+    padding: 0.5 rem 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+       /* left and right margin */
+}
+
+.filter-btn:not(:last-child)::after {
+    content: " / ";
+    margin: 0 1rem;
+    
+    color: #666;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: transparent;
+    color: #ffffffcb;
+
+}
+
+
+
+
+.gallery-grid{
+    display: grid;
+    grid-template-columns: repeat(4, min(120px, 1fr));
+    gap: 0;
+    margin: 0; /* clear fixed navbar */
+    width: 100%;
+    max-width: 100%;
+}
+
+.project-card {
+    position: relative;          /* ← critical for absolute positioning of h3 */
+    background: #0e151f;
+    border-radius: 0rem;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.project-card:hover {
+    transform: scale(1.02);      /* single transform */
+}
+
+.project-card a {
+    display: block;
+    line-height: 0;
+}
+
+.project-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover img {
+    opacity: 0.4;                /* optional: dim image on hover */
+}
+
+.project-card h3 {
+    position:absolute;
+    bottom: 50%;
+    left: 0;
+    right: 0;
+    top: 50%;
+    background: transparent;
+    color: white;
+    text-align: center;
+    padding: 0.8rem;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    opacity: 0;                  /* hidden by default */
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.project-card:hover h3 {
+    opacity: 1;                  /* show on hover */
+}
+.project-card.hide {
+    display: none;
+}
+
+
+
+/* === trackerpage === */
+
+.tracker-title{
+    text-align: center;
+    margin: 140px auto 0;  
+    max-width: 50%;
+
+}
+.info-container{
+    display: flex;
+    flex-wrap: wrap;          /* allows stacking on small screens */
+    justify-content: center;
+    align-items: stretch;     /* makes both boxes equal height */
+    gap: 2rem;                /* space between the boxes */
+    width: 90%;              /* full width of parent */
+    max-width: 70%;        /* optional: limits on very large screens */
+    margin: 120px auto 2rem;  /* clears fixed navbar */
+    padding: 0 2rem;          /* adds some breathing room on sides */
+    box-sizing: border-box;
+}
+
+.image-tracker{
+    flex: 1;                  /* takes 1 share of available space */
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 20px 35px rgb(0, 0, 0);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+.tracker-info{
+    flex:2;
+    background: transparent;
+    text-decoration: none;
+    margin: 1rem;     
+}
+
+.tracker-info li{
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+
+/* === firstRender_cat === */
+.image-firstRender{
+    flex: 1;                  /* takes 1 share of available space */
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 20px 35px rgb(0, 0, 0);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.firstRender-info{
+    flex:3;
+    background: transparent;
+    text-decoration: none;
+    margin: 1rem;     
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #000;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+ /*=== ALL THE VARIABLES/COLORS/SIZES ===
+ 
+ --- COLOR ---
+    1. index html text = 8b8b8b
+    2. index h1,h2,h3 text = 646464
+    3. Highlight color = 6d6c6c
+    4. Horizontal line = 8b8b8b
+    5. Navbar = rgba(0, 0, 0, 0.95)
+    6. Bottom Bar = 252525
+    7. Nav Name = fff
+    -- Project -- 
+    1. background color - 0D1117
+    2. Text - e6edf3
+
+ */
+
+ .bottom-bar{
+    background-color: #252525;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: auto;   
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        h2,h1 {
+        color: #e6edf3;      /* any color you like */
+        font-weight: 250;     /* adjust size */
+        }
+
+        body {
+            background: #0e151f;
+            color: #e6edf3;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-weight: 250
+        }
+        .navbar {
+            background: #0e151f;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #000000;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .navbar .name {
+            color: #e6edf3;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .name .top-name {
+            text-align: center;  
+        }
+
+        .name .bottom-name {
+            text-align: center;
+            margin-bottom: 0;
+        }
+        .navbar .highlight {
+            color: #00a6ff;
+            font-size: 1rem;   /* make it slightly larger */
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+    </style> 
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class ="name">  
+            <div class = "top-name">
+                 <span class = "highlight">R</span>yelan  <span class = "highlight">C</span>arl
+            </div>
+
+            <div class = "bottom-name">
+                M. Alcala
+            </div>
+        </div>
+
+        <div class = "nav-links">
+            <a href="index.html">My Profile</a>
+            <a href="#projects">Projects</a>
+            <a href="resume.html">Resume</a>
+        </div>
+    </nav>
+    <!-- ============= Do not touch Navbar Above ============-->
+
+    <div class = "project-text">
+        <h2> Projects   </h2>
+        <p>____________</p>
+        <p>   </p>
+        <p class = "small-textPrj"> Projects since 2023 </p>
+    </div>
+
+    <div class = "filter-buttons">
+        <button class="filter-btn active" data-filter="all">All </button>
+        <button class="filter-btn" data-filter="roblox"> Roblox </button>
+        <button class="filter-btn" data-filter="python"> Python </button>
+        <button class="filter-btn" data-filter="rendering"> Rendering </button>
+        <button class="filter-btn" data-filter="website"> Website </button>
+        <button class="filter-btn" data-filter="ai"> AI </button>
+    </div>
+
+    <div class="gallery-grid" id="projectGrid">
+    <!-- Example items – repeat for each project -->
+        <div class="project-card" data-category="roblox">
+            <a href="https://www.roblox.com/games/117382858026861/Humanoid-Factory-Obby" target="_blank">
+                <img src="images/roblox_obby.png" alt="Roblox Game">
+            </a>
+            <h3>Humanoid Obby</h3>
+        </div>
+        <div class="project-card" data-category="roblox">
+            <a href="https://www.roblox.com/games/74948806215137/TeamBattle" target="_blank">
+                <img src="images/roblox_teambattle.png" alt="Roblox Game">
+            </a>
+            <h3>Team Battle</h3>
+        </div>
+        <div class="project-card" data-category="roblox">
+            <a href="https://www.roblox.com/games/88642755475666/Learn-Mandarin" target="_blank">
+                <img src="images/roblox_mandarin.png" alt="Roblox Game">
+            </a>
+            <h3>Learn Mandarin</h3>
+        </div>
+
+
+        <div class="project-card" data-category="python">
+            <a href="tracker.html" target="_blank">
+                <img src="images/tracker.png" alt="Python App">
+            </a>
+            <h3>Stock Portfolio Tracker</h3>
+        </div>
+
+
+        <div class="project-card" data-category="rendering">
+            <a href="firsrender.html" target="_blank">
+                <img src="images/firstRender_cat.png" alt="3D Render">
+            </a>
+            <h3>Oblong Cat</h3>
+        </div>
+
+
+        <div class="project-card" data-category="website">
+            <a href="https://tylonix21.github.io/MyProfile/index.html" target="_blank">
+                <img src="images/logo.png" alt="My portfolio">
+            </a>
+            <h3>My Portfolio</h3>
+        </div>
+
+        
+        <div class="project-card" data-category="ai">
+            <a href="https://tylonix21.github.io/AI_Website-DeepSeek/" target="_blank">
+                <img src="images/ai_website_v1.png" alt="deepseek">
+            </a>
+            <h3>AI_WebsiteV1</h3>
+        </div>
+        <div class="project-card" data-category="ai">
+            <a href="https://tylonix21.github.io/AI_Website_GLM/#" target="_blank">
+                <img src="images/ai_website_v2.png" alt="glm">
+            </a>
+            <h3>AI_WebsiteV2</h3>
+        </div>
+        <div class="project-card" >
+            <a href="https://tylonics.itch.io/flappy-space" target="_blank">
+                <img src="images/flappy_space.png" alt="glm">
+            </a>
+            <h3>Flappy Space</h3>
+        </div>
+
+    </div>
+
+    <!-- ============= Do not touch footer below ============-->    
+    <footer class="bottom-bar">    
+        <p>© <span id="year"></span> Ryelan Carl M. Alcala. All Rights Reserved.</p>
+        <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    </footer>
+
+
+
+
+
+    <script>
+        // Get all filter buttons and all project cards
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        // Loop through each button and add a click event
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove 'active' class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add 'active' class to the clicked button
+                button.classList.add('active');
+
+                // Get the filter value from data-filter attribute
+                const filterValue = button.getAttribute('data-filter');
+
+                // Show/hide cards based on filter
+                projectCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.classList.remove('hide');
+                    } else {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (cardCategory === filterValue) {
+                            card.classList.remove('hide');
+                        } else {
+                            card.classList.add('hide');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
